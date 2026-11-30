@@ -1,4 +1,6 @@
 # Stochastic Interest Rate Modelling, Calibration, and Yield Curve Reconstruction
+
+**[Open the interactive web demo](https://term-structure-sidg.vercel.app)** · [Demo scope, limitations and local setup](WEB_DEMO.md)
 ## Cox-Ingersoll-Ross (CIR) Model and Two-Factor Longstaff-Schwartz Extension on Historical Bond Yields
 
 ---
