@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A hands-on CIR model observatory: explore yield curves, seeded rate scenarios and the Feller boundary."
+    />
+    <meta name="theme-color" content="#151a22" />
+    <title>Term Structure · Rate observatory</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong>term structure<span class="brand-dot">.</span></strong>
+      <nav>
+        <a href="#observatory">Observatory</a
+        ><a href="https://github.com/sidg2hp/stochastic-interest-modelling"
+          >Research notebook</a
+        >
+      </nav>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">A field guide to uncertain rates</span>
+          <h1>Order in<br /><em>the uncertainty.</em></h1>
+        </div>
+        <p>
+          How does a short rate become a yield curve? Turn the assumptions.
+          Watch the structure emerge.<br /><span class="badge"
+            >Interactive CIR sandbox · illustrative parameters</span
+          >
+        </p>
+      </section>
+      <div class="rule">
+        <span>THE RATE OBSERVATORY</span><span>Cox–Ingersoll–Ross / 1985</span>
+      </div>
+      <section id="observatory" class="grid">
+        <aside class="panel controls">
+          <h2>Set the conditions.</h2>
+          <label
+            >Short rate <output id="r-value"></output
+            ><input
+              id="r"
+              type="range"
+              min="0"
+              max="12"
+              value="5"
+              step=".1" /></label
+          ><label
+            >Long-run mean <output id="theta-value"></output
+            ><input
+              id="theta"
+              type="range"
+              min=".1"
+              max="12"
+              value="4"
+              step=".1" /></label
+          ><label
+            >Mean reversion κ <output id="k-value"></output
+            ><input
+              id="k"
+              type="range"
+              min=".05"
+              max="2"
+              value=".6"
+              step=".05" /></label
+          ><label
+            >Volatility σ <output id="sigma-value"></output
+            ><input
+              id="sigma"
+              type="range"
+              min=".01"
+              max=".5"
+              value=".12"
+              step=".01" /></label
+          ><button id="reset">Reset assumptions</button>
+          <div id="feller" class="feller" aria-live="polite"></div>
+          <p class="note">
+            dr = κ(θ − r)dt + σ√r dW<br />Positive drift pulls rates toward θ;
+            the random term adds uncertainty.
+          </p>
+        </aside>
+        <div>
+          <div class="panel plot">
+            <div class="plot-heading">
+              <h2>The shape of borrowing.</h2>
+              <span class="badge">Analytical zero-coupon yields</span>
+            </div>
+            <div id="curve"></div>
+            <div class="tenors">
+              <span>3 months</span><span>5 years</span><span>10 years</span
+              ><span>20 years</span><span>30 years</span>
+            </div>
+            <p class="note">
+              Both axes are linear. The curve comes from CIR bond prices, not a
+              fitted line through market quotes.
+            </p>
+          </div>
+          <div class="stats" id="stats"></div>
+          <div class="panel plot">
+            <div class="plot-heading">
+              <h2>One model. Many futures.</h2>
+              <button id="reseed">Resample paths</button>
+            </div>
+            <div id="paths"></div>
+            <p class="note">
+              16 seeded full-truncation Euler paths · 5 years · 252 steps/year.
+              Discrete paths can touch zero even when continuous-model
+              positivity holds.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="research">
+        <div>
+          <span class="eyebrow">Beyond the browser</span>
+          <h2>A notebook with<br />more than one answer.</h2>
+        </div>
+        <div>
+          <p>
+            The original project compares OLS, maximum likelihood and Kalman
+            calibration, then extends to two CIR factors for level and slope.
+          </p>
+          <p>
+            The repository reports out-of-sample R² of 0.9431 for its two-factor
+            reconstruction. This sandbox does not reproduce that calibration or
+            use historical observations.
+          </p>
+          <div class="toolbar">
+            <button id="export" class="primary">Download curve CSV</button
+            ><a
+              href="https://github.com/sidg2hp/stochastic-interest-modelling/blob/main/notebook.ipynb"
+              >Inspect the experiment</a
+            >
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span>TERM STRUCTURE / research you can turn in your hands</span
+        ><span>Model exploration. No live market data or forecasts.</span>
+      </footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
