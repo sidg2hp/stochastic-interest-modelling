@@ -29,6 +29,9 @@ function render() {
       min: 0,
       xLabel: "Time to maturity · 0.25 to 30 years",
       yLabel: "Annualized yield · %",
+      xMin: 0.25,
+      xMax: 30,
+      xTicks: [0.25, 5, 10, 20, 30],
     },
   );
   const paths = simulate(p, seed);
@@ -42,6 +45,9 @@ function render() {
       max: Math.max(2, ...paths.flat().map((v) => v * 100)) * 1.05,
       xLabel: "Scenario time · 0 to 5 years",
       yLabel: "Short rate · %",
+      xMin: 0,
+      xMax: 5,
+      xTicks: [0, 1, 2, 3, 4, 5],
     },
   );
   const ok = feller(p);
